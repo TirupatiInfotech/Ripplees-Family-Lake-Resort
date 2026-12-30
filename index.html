@@ -601,4 +601,199 @@
                 <div class="info-item">
                     <span>📍</span>
                     <div>
-                        <strong data-i18n="lblAddr">पत्ता</strong
+                        <strong data-i18n="lblAddr">पत्ता</strong>
+                        <span>Sr No. 92, Opp. Swami Narayan Temple, Jambhulwadi Lake Rd, Pune</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span>📞</span>
+                    <div>
+                        <strong data-i18n="lblPhone">फोन नंबर</strong>
+                        <a href="tel:+919525251239" style="color: var(--primary); font-weight: 600; text-decoration: none;">+91 95252 51239</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span>🕒</span>
+                    <div>
+                        <strong data-i18n="lblHours">वेळ</strong>
+                        <span data-i18n="valHours">दररोज सुरू (रात्री १२:०० वाजेपर्यंत)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="map-box">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Ripplees%20Family%20Lake%20Resort%20Jambhulwadi%20Pune&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Icon -->
+    <a href="https://wa.me/919525251239?text=Hello%20Ripplees%20Family%20Lake%20Resort%2C%20I%20would%20like%20to%20enquire%20about%20table%20booking." 
+       class="float-wa" target="_blank" aria-label="Chat on WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.125.553 4.12 1.524 5.854l-1.524 5.566 5.696-1.494c1.669.91 3.578 1.428 5.604 1.428 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+        </svg>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Ripplees Family Lake Resort | Demo Website designed by <a href="#">Tirupati Infotech</a></p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('custDate');
+            if (dateInput) {
+                dateInput.valueAsDate = new Date();
+            }
+        });
+
+        const translations = {
+            mr: {
+                brandSub: "जांभूळवाडी लेक रोड, पुणे",
+                reviews: "(820+ गुगल रिव्ह्यूज)",
+                heroTitle: "तलावाच्या किनारी शांत वातावरण आणि लाईव्ह म्युझिकचा आनंद घ्या",
+                heroDesc: "फॅमिली डिनर, आउटडोअर सीटिंग, चविष्ट जेवण आणि बर्थडे/सेलिब्रेशनसाठी कात्रज-जांभूळवाडी परिसरातील सर्वोत्तम ठिकाण.",
+                btnBook: "टेबल बुक करा",
+                btnMenu: "खास मेन्यू पहा",
+                featTitle: "आमची वैशिष्ट्ये",
+                featSub: "प्रत्येक भेटीला खास बनवणारा अनुभव",
+                f1Title: "लेक-व्ह्यू आणि आउटडोअर सीटिंग",
+                f1Desc: "निसर्गरम्य तलावाच्या किनारी हवेशीर आणि शांत बसण्याची व्यवस्था.",
+                f2Title: "लाईव्ह म्युझिक",
+                f2Desc: "संध्याकाळी कुटुंब आणि मित्रांसोबत जेवताना मधुर संगीताचा आस्वाद.",
+                f3Title: "चविष्ट व्हेज आणि नॉन-व्हेज",
+                f3Desc: "मुर्ग मुसल्लम, बिर्याणी, चायनीज आणि अस्सल फॅमिली डिनर मेन्यू.",
+                f4Title: "ग्रुप आणि फॅमिली पार्टी",
+                f4Desc: "वाढदिवस, ॲनिव्हर्सरी आणि गेट-टुगेदरसाठी प्रशस्त जागा उपलब्ध.",
+                menuTitle: "लोकप्रिय डिशेस (Menu Highlights)",
+                menuSub: "आमच्या ग्राहकांच्या आवडीचे काही खास पदार्थ",
+                m1Title: "मुर्ग मुसल्लम",
+                m1Desc: "अस्सल मसाल्यांमध्ये बनवलेली रिच आणि चविष्ट डिश, फॅमिली डिनरसाठी सर्वोत्तम.",
+                m2Title: "स्पेशल दम बिर्याणी",
+                m2Desc: "बासमती तांदूळ आणि खास खड्या मसाल्यांच्या सुगंधाने भरलेली गरमागरम बिर्याणी.",
+                m3Title: "चायनीज स्टार्टर्स व नूडल्स",
+                m3Desc: "तंदूर आणि चायनीज स्टार्टर्सचा अप्रतिम कॉम्बो, लाईव्ह म्युझिकसोबत परफेक्ट.",
+                bookTitle: "थेट WhatsApp वर टेबल बुक करा",
+                bookSub: "कमिशनशिवाय थेट हॉटेलशी संपर्क साधा आणि तुमची जागा निश्चित करा",
+                lblName: "तुमचे नाव",
+                lblGuests: "किती व्यक्ती?",
+                lblDate: "तारीख",
+                lblTime: "वेळ",
+                btnSendWA: "WhatsApp वर बुकिंग रिक्वेस्ट पाठवा",
+                locTitle: "संपर्क आणि पत्ता",
+                lblAddr: "पत्ता",
+                lblPhone: "फोन नंबर",
+                lblHours: "वेळ",
+                valHours: "दररोज सुरू (रात्री १२:०० वाजेपर्यंत)"
+            },
+            hi: {
+                brandSub: "जांभुलवाड़ी लेक रोड, पुणे",
+                reviews: "(820+ गूगल रिव्यूज)",
+                heroTitle: "झील के किनारे शांत माहौल और लाइव म्यूजिक का आनंद लें",
+                heroDesc: "फैमिली डिनर, आउटडोर सीटिंग, स्वादिष्ट भोजन और सेलिब्रेशन के लिए कात्रज-जांभुलवाड़ी क्षेत्र की बेहतरीन जगह।",
+                btnBook: "टेबल बुक करें",
+                btnMenu: "खास मेन्यू देखें",
+                featTitle: "हमारी विशेषताएं",
+                featSub: "हर विजिट को खास बनाने वाला अनुभव",
+                f1Title: "लेक-व्यू और आउटडोर सीटिंग",
+                f1Desc: "झील के किनारे हवादार और शांत बैठने की बेहतरीन व्यवस्था।",
+                f2Title: "लाइव म्यूजिक",
+                f2Desc: "शाम को परिवार और दोस्तों के साथ डिनर करते हुए मधुर संगीत का आनंद।",
+                f3Title: "स्वादिष्ट वेज और नॉन-वेज",
+                f3Desc: "मुर्ग मुसल्लम, बिरयानी, चाइनीज और बेहतरीन फैमिली डिनर मेन्यू।",
+                f4Title: "ग्रुप और फैमिली पार्टी",
+                f4Desc: "बर्थडे, एनिवर्सरी और गेट-टुगेदर के लिए शानदार स्पेस उपलब्ध।",
+                menuTitle: "लोकप्रिय डिशेज (Menu Highlights)",
+                menuSub: "हमारे मेहमानों की पसंदीदा कुछ खास डिशेज",
+                m1Title: "मुर्ग मुसल्लम",
+                m1Desc: "खास मसालों में तैयार रिच और स्वादिष्ट डिश, फैमिली डिनर के लिए बेस्ट।",
+                m2Title: "स्पेशल दम बिरयानी",
+                m2Desc: "बासमती चावल और खड़े मसालों की खुशबू से भरपूर गरमागरम बिरयानी।",
+                m3Title: "चाइनीज स्टार्टर्स व नूडल्स",
+                m3Desc: "तंदूर और चाइनीज स्टार्टर्स का शानदार कॉम्बो, लाइव म्यूजिक के साथ परफेक्ट।",
+                bookTitle: "सीधे WhatsApp पर टेबल बुक करें",
+                bookSub: "बिना किसी कमीशन के सीधे होटल से जुड़ें और अपनी सीट पक्की करें",
+                lblName: "आपका नाम",
+                lblGuests: "कितने मेहमान?",
+                lblDate: "तारीख",
+                lblTime: "समय",
+                btnSendWA: "WhatsApp पर बुकिंग रिक्वेस्ट भेजें",
+                locTitle: "संपर्क और पता",
+                lblAddr: "पता",
+                lblPhone: "फोन नंबर",
+                lblHours: "समय",
+                valHours: "रोज़ाना खुला (रात 12:00 बजे तक)"
+            },
+            en: {
+                brandSub: "Jambhulwadi Lake Rd, Pune",
+                reviews: "(820+ Google Reviews)",
+                heroTitle: "Peaceful Lakeside Dining with Live Music",
+                heroDesc: "The ideal family destination in Katraj-Jambhulwadi for outdoor seating, delicious food, and memorable celebrations.",
+                btnBook: "Book a Table",
+                btnMenu: "View Highlights",
+                featTitle: "Why Visit Us",
+                featSub: "An experience crafted for every occasion",
+                f1Title: "Lake-View Outdoor Seating",
+                f1Desc: "Breezy and peaceful lakeside ambience perfect for relaxed evenings.",
+                f2Title: "Live Music",
+                f2Desc: "Enjoy soothing live music while dining with family and friends.",
+                f3Title: "Delicious Veg & Non-Veg",
+                f3Desc: "Featuring Murg Musallam, flavorful biryanis, Chinese, and family platters.",
+                f4Title: "Group & Family Parties",
+                f4Desc: "Spacious arrangements available for birthdays, anniversaries, and get-togethers.",
+                menuTitle: "Menu Highlights",
+                menuSub: "Guest-favorite dishes from our kitchen",
+                m1Title: "Murg Musallam",
+                m1Desc: "A rich, slow-cooked specialty crafted with aromatic spices, ideal for families.",
+                m2Title: "Special Dum Biryani",
+                m2Desc: "Fragrant basmati rice layered with signature spices and served piping hot.",
+                m3Title: "Chinese Starters & Noodles",
+                m3Desc: "Crispy starters and savory noodles—a perfect pairing with live music.",
+                bookTitle: "Book a Table on WhatsApp",
+                bookSub: "Reserve directly with zero third-party commission",
+                lblName: "Your Name",
+                lblGuests: "Number of Guests",
+                lblDate: "Date",
+                lblTime: "Time",
+                btnSendWA: "Send Booking Request on WhatsApp",
+                locTitle: "Contact & Location",
+                lblAddr: "Address",
+                lblPhone: "Phone",
+                lblHours: "Hours",
+                valHours: "Open Daily (Closes 12:00 AM)"
+            }
+        };
+
+        function setLanguage(lang, btnElement) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+            const langData = translations[lang];
+            if (!langData) return;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    el.textContent = langData[key];
+                }
+            });
+        }
+
+        function sendWhatsAppBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const guests = document.getElementById('custGuests').value;
+            const date = document.getElementById('custDate').value;
+            const time = document.getElementById('custTime').value;
+
+            const message = `Hello Ripplees Family Lake Resort,%0A%0AI would like to book a table:%0A*Name:* ${encodeURIComponent(name)}%0A*Guests:* ${encodeURIComponent(guests)}%0A*Date:* ${encodeURIComponent(date)}%0A*Time:* ${encodeURIComponent(time)}%0A%0APlease confirm availability.`;
+            window.open(`https://wa.me/919525251239?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
