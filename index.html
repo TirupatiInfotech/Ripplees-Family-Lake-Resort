@@ -82,10 +82,10 @@
             background: rgba(255,255,255,0.12);
             border: 1px solid rgba(255,255,255,0.25);
             color: white;
-            padding: 5px 12px;
+            padding: 6px 14px;
             border-radius: 20px;
             cursor: pointer;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 600;
             transition: all 0.2s ease;
         }
@@ -448,9 +448,9 @@
                 <span data-i18n="brandSub">जांभूळवाडी लेक रोड, पुणे</span>
             </div>
             <div class="lang-switch">
-                <button type="button" class="lang-btn active" onclick="setLanguage('mr', this)">मराठी</button>
-                <button type="button" class="lang-btn" onclick="setLanguage('hi', this)">हिंदी</button>
-                <button type="button" class="lang-btn" onclick="setLanguage('en', this)">English</button>
+                <button type="button" class="lang-btn active" data-lang="mr">मराठी</button>
+                <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="en">English</button>
             </div>
         </div>
     </header>
@@ -556,7 +556,7 @@
             <p data-i18n="bookSub">कमिशनशिवाय थेट हॉटेलशी संपर्क साधा आणि तुमची जागा निश्चित करा</p>
         </div>
         <div class="booking-wrapper">
-            <form id="bookingForm" onsubmit="sendWhatsAppBooking(event)">
+            <form id="bookingForm">
                 <div class="form-grid">
                     <div class="form-group">
                         <label data-i18n="lblName">तुमचे नाव</label>
@@ -644,156 +644,179 @@
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        (function() {
+            const translations = {
+                mr: {
+                    brandSub: "जांभूळवाडी लेक रोड, पुणे",
+                    reviews: "(820+ गुगल रिव्ह्यूज)",
+                    heroTitle: "तलावाच्या किनारी शांत वातावरण आणि लाईव्ह म्युझिकचा आनंद घ्या",
+                    heroDesc: "फॅमिली डिनर, आउटडोअर सीटिंग, चविष्ट जेवण आणि बर्थडे/सेलिब्रेशनसाठी कात्रज-जांभूळवाडी परिसरातील सर्वोत्तम ठिकाण.",
+                    btnBook: "टेबल बुक करा",
+                    btnMenu: "खास मेन्यू पहा",
+                    featTitle: "आमची वैशिष्ट्ये",
+                    featSub: "प्रत्येक भेटीला खास बनवणारा अनुभव",
+                    f1Title: "लेक-व्ह्यू आणि आउटडोअर सीटिंग",
+                    f1Desc: "निसर्गरम्य तलावाच्या किनारी हवेशीर आणि शांत बसण्याची व्यवस्था.",
+                    f2Title: "लाईव्ह म्युझिक",
+                    f2Desc: "संध्याकाळी कुटुंब आणि मित्रांसोबत जेवताना मधुर संगीताचा आस्वाद.",
+                    f3Title: "चविष्ट व्हेज आणि नॉन-व्हेज",
+                    f3Desc: "मुर्ग मुसल्लम, बिर्याणी, चायनीज आणि अस्सल फॅमिली डिनर मेन्यू.",
+                    f4Title: "ग्रुप आणि फॅमिली पार्टी",
+                    f4Desc: "वाढदिवस, ॲनिव्हर्सरी आणि गेट-टुगेदरसाठी प्रशस्त जागा उपलब्ध.",
+                    menuTitle: "लोकप्रिय डिशेस (Menu Highlights)",
+                    menuSub: "आमच्या ग्राहकांच्या आवडीचे काही खास पदार्थ",
+                    m1Title: "मुर्ग मुसल्लम",
+                    m1Desc: "अस्सल मसाल्यांमध्ये बनवलेली रिच आणि चविष्ट डिश, फॅमिली डिनरसाठी सर्वोत्तम.",
+                    m2Title: "स्पेशल दम बिर्याणी",
+                    m2Desc: "बासमती तांदूळ आणि खास खड्या मसाल्यांच्या सुगंधाने भरलेली गरमागरम बिर्याणी.",
+                    m3Title: "चायनीज स्टार्टर्स व नूडल्स",
+                    m3Desc: "तंदूर आणि चायनीज स्टार्टर्सचा अप्रतिम कॉम्बो, लाईव्ह म्युझिकसोबत परफेक्ट.",
+                    bookTitle: "थेट WhatsApp वर टेबल बुक करा",
+                    bookSub: "कमिशनशिवाय थेट हॉटेलशी संपर्क साधा आणि तुमची जागा निश्चित करा",
+                    lblName: "तुमचे नाव",
+                    namePlaceholder: "उदा. राहुल पाटील",
+                    lblGuests: "किती व्यक्ती?",
+                    lblDate: "तारीख",
+                    lblTime: "वेळ",
+                    btnSendWA: "WhatsApp वर बुकिंग रिक्वेस्ट पाठवा",
+                    locTitle: "संपर्क आणि पत्ता",
+                    lblAddr: "पत्ता",
+                    lblPhone: "फोन नंबर",
+                    lblHours: "वेळ",
+                    valHours: "दररोज सुरू (रात्री १२:०० वाजेपर्यंत)"
+                },
+                hi: {
+                    brandSub: "जांभुलवाड़ी लेक रोड, पुणे",
+                    reviews: "(820+ गूगल रिव्यूज)",
+                    heroTitle: "झील के किनारे शांत माहौल और लाइव म्यूजिक का आनंद लें",
+                    heroDesc: "फैमिली डिनर, आउटडोर सीटिंग, स्वादिष्ट भोजन और सेलिब्रेशन के लिए कात्रज-जांभुलवाड़ी क्षेत्र की बेहतरीन जगह।",
+                    btnBook: "टेबल बुक करें",
+                    btnMenu: "खास मेन्यू देखें",
+                    featTitle: "हमारी विशेषताएं",
+                    featSub: "हर विजिट को खास बनाने वाला अनुभव",
+                    f1Title: "लेक-व्यू और आउटडोर सीटिंग",
+                    f1Desc: "झील के किनारे हवादार और शांत बैठने की बेहतरीन व्यवस्था।",
+                    f2Title: "लाइव म्यूजिक",
+                    f2Desc: "शाम को परिवार और दोस्तों के साथ डिनर करते हुए मधुर संगीत का आनंद।",
+                    f3Title: "स्वादिष्ट वेज और नॉन-व्हेज",
+                    f3Desc: "मुर्ग मुसल्लम, बिरयानी, चाइनीज और बेहतरीन फैमिली डिनर मेन्यू।",
+                    f4Title: "ग्रुप और फैमिली पार्टी",
+                    f4Desc: "बर्थडे, एनिवर्सरी और गेट-टुगेदर के लिए शानदार स्पेस उपलब्ध।",
+                    menuTitle: "लोकप्रिय डिशेज (Menu Highlights)",
+                    menuSub: "हमारे मेहमानों की पसंदीदा कुछ खास डिशेज",
+                    m1Title: "मुर्ग मुसल्लम",
+                    m1Desc: "खास मसालों में तैयार रिच और स्वादिष्ट डिश, फैमिली डिनर के लिए बेस्ट।",
+                    m2Title: "स्पेशल दम बिरयानी",
+                    m2Desc: "बासमती चावल और खड़े मसालों की खुशबू से भरपूर गरमागरम बिरयानी।",
+                    m3Title: "चाइनीज स्टार्टर्स व नूडल्स",
+                    m3Desc: "तंदूर और चाइनीज स्टार्टर्स का शानदार कॉम्बो, लाइव म्यूजिक के साथ परफेक्ट।",
+                    bookTitle: "सीधे WhatsApp पर टेबल बुक करें",
+                    bookSub: "बिना किसी कमीशन के सीधे होटल से जुड़ें और अपनी सीट पक्की करें",
+                    lblName: "आपका नाम",
+                    namePlaceholder: "उदा. राहुल पाटिल",
+                    lblGuests: "कितने मेहमान?",
+                    lblDate: "तारीख",
+                    lblTime: "समय",
+                    btnSendWA: "WhatsApp पर बुकिंग रिक्वेस्ट भेजें",
+                    locTitle: "संपर्क और पता",
+                    lblAddr: "पता",
+                    lblPhone: "फोन नंबर",
+                    lblHours: "समय",
+                    valHours: "रोज़ाना खुला (रात 12:00 बजे तक)"
+                },
+                en: {
+                    brandSub: "Jambhulwadi Lake Rd, Pune",
+                    reviews: "(820+ Google Reviews)",
+                    heroTitle: "Peaceful Lakeside Dining with Live Music",
+                    heroDesc: "The ideal family destination in Katraj-Jambhulwadi for outdoor seating, delicious food, and memorable celebrations.",
+                    btnBook: "Book a Table",
+                    btnMenu: "View Highlights",
+                    featTitle: "Why Visit Us",
+                    featSub: "An experience crafted for every occasion",
+                    f1Title: "Lake-View Outdoor Seating",
+                    f1Desc: "Breezy and peaceful lakeside ambience perfect for relaxed evenings.",
+                    f2Title: "Live Music",
+                    f2Desc: "Enjoy soothing live music while dining with family and friends.",
+                    f3Title: "Delicious Veg & Non-Veg",
+                    f3Desc: "Featuring Murg Musallam, flavorful biryanis, Chinese, and family platters.",
+                    f4Title: "Group & Family Parties",
+                    f4Desc: "Spacious arrangements available for birthdays, anniversaries, and get-togethers.",
+                    menuTitle: "Menu Highlights",
+                    menuSub: "Guest-favorite dishes from our kitchen",
+                    m1Title: "Murg Musallam",
+                    m1Desc: "A rich, slow-cooked specialty crafted with aromatic spices, ideal for families.",
+                    m2Title: "Special Dum Biryani",
+                    m2Desc: "Fragrant basmati rice layered with signature spices and served piping hot.",
+                    m3Title: "Chinese Starters & Noodles",
+                    m3Desc: "Crispy starters and savory noodles—a perfect pairing with live music.",
+                    bookTitle: "Book a Table on WhatsApp",
+                    bookSub: "Reserve directly with zero third-party commission",
+                    lblName: "Your Name",
+                    namePlaceholder: "e.g. Rahul Patil",
+                    lblGuests: "Number of Guests",
+                    lblDate: "Date",
+                    lblTime: "Time",
+                    btnSendWA: "Send Booking Request on WhatsApp",
+                    locTitle: "Contact & Location",
+                    lblAddr: "Address",
+                    lblPhone: "Phone",
+                    lblHours: "Hours",
+                    valHours: "Open Daily (Closes 12:00 AM)"
+                }
+            };
+
+            function applyLanguage(lang) {
+                const langData = translations[lang];
+                if (!langData) return;
+
+                document.documentElement.lang = lang;
+
+                document.querySelectorAll('.lang-btn').forEach(function(btn) {
+                    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+                });
+
+                document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                    const key = el.getAttribute('data-i18n');
+                    if (langData[key]) {
+                        el.textContent = langData[key];
+                    }
+                });
+
+                const nameInput = document.getElementById('custName');
+                if (nameInput && langData.namePlaceholder) {
+                    nameInput.placeholder = langData.namePlaceholder;
+                }
+            }
+
+            // Attach click handlers cleanly without inline onclick
+            document.querySelectorAll('.lang-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const selectedLang = this.getAttribute('data-lang');
+                    applyLanguage(selectedLang);
+                });
+            });
+
+            // Set default date to today
             const dateInput = document.getElementById('custDate');
             if (dateInput) {
                 dateInput.valueAsDate = new Date();
             }
-        });
 
-        const translations = {
-            mr: {
-                brandSub: "जांभूळवाडी लेक रोड, पुणे",
-                reviews: "(820+ गुगल रिव्ह्यूज)",
-                heroTitle: "तलावाच्या किनारी शांत वातावरण आणि लाईव्ह म्युझिकचा आनंद घ्या",
-                heroDesc: "फॅमिली डिनर, आउटडोअर सीटिंग, चविष्ट जेवण आणि बर्थडे/सेलिब्रेशनसाठी कात्रज-जांभूळवाडी परिसरातील सर्वोत्तम ठिकाण.",
-                btnBook: "टेबल बुक करा",
-                btnMenu: "खास मेन्यू पहा",
-                featTitle: "आमची वैशिष्ट्ये",
-                featSub: "प्रत्येक भेटीला खास बनवणारा अनुभव",
-                f1Title: "लेक-व्ह्यू आणि आउटडोअर सीटिंग",
-                f1Desc: "निसर्गरम्य तलावाच्या किनारी हवेशीर आणि शांत बसण्याची व्यवस्था.",
-                f2Title: "लाईव्ह म्युझिक",
-                f2Desc: "संध्याकाळी कुटुंब आणि मित्रांसोबत जेवताना मधुर संगीताचा आस्वाद.",
-                f3Title: "चविष्ट व्हेज आणि नॉन-व्हेज",
-                f3Desc: "मुर्ग मुसल्लम, बिर्याणी, चायनीज आणि अस्सल फॅमिली डिनर मेन्यू.",
-                f4Title: "ग्रुप आणि फॅमिली पार्टी",
-                f4Desc: "वाढदिवस, ॲनिव्हर्सरी आणि गेट-टुगेदरसाठी प्रशस्त जागा उपलब्ध.",
-                menuTitle: "लोकप्रिय डिशेस (Menu Highlights)",
-                menuSub: "आमच्या ग्राहकांच्या आवडीचे काही खास पदार्थ",
-                m1Title: "मुर्ग मुसल्लम",
-                m1Desc: "अस्सल मसाल्यांमध्ये बनवलेली रिच आणि चविष्ट डिश, फॅमिली डिनरसाठी सर्वोत्तम.",
-                m2Title: "स्पेशल दम बिर्याणी",
-                m2Desc: "बासमती तांदूळ आणि खास खड्या मसाल्यांच्या सुगंधाने भरलेली गरमागरम बिर्याणी.",
-                m3Title: "चायनीज स्टार्टर्स व नूडल्स",
-                m3Desc: "तंदूर आणि चायनीज स्टार्टर्सचा अप्रतिम कॉम्बो, लाईव्ह म्युझिकसोबत परफेक्ट.",
-                bookTitle: "थेट WhatsApp वर टेबल बुक करा",
-                bookSub: "कमिशनशिवाय थेट हॉटेलशी संपर्क साधा आणि तुमची जागा निश्चित करा",
-                lblName: "तुमचे नाव",
-                lblGuests: "किती व्यक्ती?",
-                lblDate: "तारीख",
-                lblTime: "वेळ",
-                btnSendWA: "WhatsApp वर बुकिंग रिक्वेस्ट पाठवा",
-                locTitle: "संपर्क आणि पत्ता",
-                lblAddr: "पत्ता",
-                lblPhone: "फोन नंबर",
-                lblHours: "वेळ",
-                valHours: "दररोज सुरू (रात्री १२:०० वाजेपर्यंत)"
-            },
-            hi: {
-                brandSub: "जांभुलवाड़ी लेक रोड, पुणे",
-                reviews: "(820+ गूगल रिव्यूज)",
-                heroTitle: "झील के किनारे शांत माहौल और लाइव म्यूजिक का आनंद लें",
-                heroDesc: "फैमिली डिनर, आउटडोर सीटिंग, स्वादिष्ट भोजन और सेलिब्रेशन के लिए कात्रज-जांभुलवाड़ी क्षेत्र की बेहतरीन जगह।",
-                btnBook: "टेबल बुक करें",
-                btnMenu: "खास मेन्यू देखें",
-                featTitle: "हमारी विशेषताएं",
-                featSub: "हर विजिट को खास बनाने वाला अनुभव",
-                f1Title: "लेक-व्यू और आउटडोर सीटिंग",
-                f1Desc: "झील के किनारे हवादार और शांत बैठने की बेहतरीन व्यवस्था।",
-                f2Title: "लाइव म्यूजिक",
-                f2Desc: "शाम को परिवार और दोस्तों के साथ डिनर करते हुए मधुर संगीत का आनंद।",
-                f3Title: "स्वादिष्ट वेज और नॉन-वेज",
-                f3Desc: "मुर्ग मुसल्लम, बिरयानी, चाइनीज और बेहतरीन फैमिली डिनर मेन्यू।",
-                f4Title: "ग्रुप और फैमिली पार्टी",
-                f4Desc: "बर्थडे, एनिवर्सरी और गेट-टुगेदर के लिए शानदार स्पेस उपलब्ध।",
-                menuTitle: "लोकप्रिय डिशेज (Menu Highlights)",
-                menuSub: "हमारे मेहमानों की पसंदीदा कुछ खास डिशेज",
-                m1Title: "मुर्ग मुसल्लम",
-                m1Desc: "खास मसालों में तैयार रिच और स्वादिष्ट डिश, फैमिली डिनर के लिए बेस्ट।",
-                m2Title: "स्पेशल दम बिरयानी",
-                m2Desc: "बासमती चावल और खड़े मसालों की खुशबू से भरपूर गरमागरम बिरयानी।",
-                m3Title: "चाइनीज स्टार्टर्स व नूडल्स",
-                m3Desc: "तंदूर और चाइनीज स्टार्टर्स का शानदार कॉम्बो, लाइव म्यूजिक के साथ परफेक्ट।",
-                bookTitle: "सीधे WhatsApp पर टेबल बुक करें",
-                bookSub: "बिना किसी कमीशन के सीधे होटल से जुड़ें और अपनी सीट पक्की करें",
-                lblName: "आपका नाम",
-                lblGuests: "कितने मेहमान?",
-                lblDate: "तारीख",
-                lblTime: "समय",
-                btnSendWA: "WhatsApp पर बुकिंग रिक्वेस्ट भेजें",
-                locTitle: "संपर्क और पता",
-                lblAddr: "पता",
-                lblPhone: "फोन नंबर",
-                lblHours: "समय",
-                valHours: "रोज़ाना खुला (रात 12:00 बजे तक)"
-            },
-            en: {
-                brandSub: "Jambhulwadi Lake Rd, Pune",
-                reviews: "(820+ Google Reviews)",
-                heroTitle: "Peaceful Lakeside Dining with Live Music",
-                heroDesc: "The ideal family destination in Katraj-Jambhulwadi for outdoor seating, delicious food, and memorable celebrations.",
-                btnBook: "Book a Table",
-                btnMenu: "View Highlights",
-                featTitle: "Why Visit Us",
-                featSub: "An experience crafted for every occasion",
-                f1Title: "Lake-View Outdoor Seating",
-                f1Desc: "Breezy and peaceful lakeside ambience perfect for relaxed evenings.",
-                f2Title: "Live Music",
-                f2Desc: "Enjoy soothing live music while dining with family and friends.",
-                f3Title: "Delicious Veg & Non-Veg",
-                f3Desc: "Featuring Murg Musallam, flavorful biryanis, Chinese, and family platters.",
-                f4Title: "Group & Family Parties",
-                f4Desc: "Spacious arrangements available for birthdays, anniversaries, and get-togethers.",
-                menuTitle: "Menu Highlights",
-                menuSub: "Guest-favorite dishes from our kitchen",
-                m1Title: "Murg Musallam",
-                m1Desc: "A rich, slow-cooked specialty crafted with aromatic spices, ideal for families.",
-                m2Title: "Special Dum Biryani",
-                m2Desc: "Fragrant basmati rice layered with signature spices and served piping hot.",
-                m3Title: "Chinese Starters & Noodles",
-                m3Desc: "Crispy starters and savory noodles—a perfect pairing with live music.",
-                bookTitle: "Book a Table on WhatsApp",
-                bookSub: "Reserve directly with zero third-party commission",
-                lblName: "Your Name",
-                lblGuests: "Number of Guests",
-                lblDate: "Date",
-                lblTime: "Time",
-                btnSendWA: "Send Booking Request on WhatsApp",
-                locTitle: "Contact & Location",
-                lblAddr: "Address",
-                lblPhone: "Phone",
-                lblHours: "Hours",
-                valHours: "Open Daily (Closes 12:00 AM)"
+            // Attach booking form submit handler
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('custName').value.trim();
+                    const guests = document.getElementById('custGuests').value;
+                    const date = document.getElementById('custDate').value;
+                    const time = document.getElementById('custTime').value;
+
+                    const message = `Hello Ripplees Family Lake Resort,%0A%0AI would like to book a table:%0A*Name:* ${encodeURIComponent(name)}%0A*Guests:* ${encodeURIComponent(guests)}%0A*Date:* ${encodeURIComponent(date)}%0A*Time:* ${encodeURIComponent(time)}%0A%0APlease confirm availability.`;
+                    window.open(`https://wa.me/919525251239?text=${message}`, '_blank');
+                });
             }
-        };
-
-        function setLanguage(lang, btnElement) {
-            document.documentElement.lang = lang;
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            if (btnElement) {
-                btnElement.classList.add('active');
-            }
-            const langData = translations[lang];
-            if (!langData) return;
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (langData[key]) {
-                    el.textContent = langData[key];
-                }
-            });
-        }
-
-        function sendWhatsAppBooking(e) {
-            e.preventDefault();
-            const name = document.getElementById('custName').value.trim();
-            const guests = document.getElementById('custGuests').value;
-            const date = document.getElementById('custDate').value;
-            const time = document.getElementById('custTime').value;
-
-            const message = `Hello Ripplees Family Lake Resort,%0A%0AI would like to book a table:%0A*Name:* ${encodeURIComponent(name)}%0A*Guests:* ${encodeURIComponent(guests)}%0A*Date:* ${encodeURIComponent(date)}%0A*Time:* ${encodeURIComponent(time)}%0A%0APlease confirm availability.`;
-            window.open(`https://wa.me/919525251239?text=${message}`, '_blank');
-        }
+        })();
     </script>
 </body>
 </html>
