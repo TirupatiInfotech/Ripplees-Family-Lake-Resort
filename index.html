@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ripplees Family Lake Resort | Jambhulwadi Lake Rd, Pune</title>
+    <style>
+        :root {
+            --primary: #0f3d3e;      /* Deep Lake Teal */
+            --primary-light: #1a5f61;
+            --accent: #e09f3e;       /* Warm Sunset Gold */
+            --accent-hover: #c98a2e;
+            --bg: #f8faf9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --whatsapp: #25D366;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header & Navbar */
+        header {
+            background: rgba(15, 61, 62, 0.96);
+            backdrop-filter: blur(8px);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand h1 {
+            font-size: 1.25rem;
+            color: #fff;
+            letter-spacing: 0.3px;
+        }
+
+        .brand span {
+            font-size: 0.78rem;
+            color: var(--accent);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            padding: 5px 11px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background: var(--accent);
+            color: #0f3d3e;
+            border-color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 61, 62, 0.88), rgba(10, 40, 42, 0.82)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            color: white;
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.28);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.8rem, 4vw, 2.75rem);
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.96rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #0f3d3e;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1.5px solid white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* Common Section Styles */
+        section {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 55px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .section-title h3 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Highlights Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h4 {
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 1.08rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Menu Highlights */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .menu-body {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .menu-header h4 {
+            color: var(--primary);
+            font-size: 1.08rem;
+        }
+
+        .price-tag {
+            background: #ecfdf5;
+            color: #065f46;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .menu-body p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+        }
+
+        /* Booking Form */
+        .booking-wrapper {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 32px;
+            box-shadow: 0 6px 24px rgba(15, 61, 62, 0.07);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select {
+            padding: 11px 13px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+            width: 100%;
+            font-size: 1rem;
+            padding: 13px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1eb958;
+        }
+
+        /* Contact & Location */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 26px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .info-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .map-box {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 280px;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Floating WhatsApp Button */
+        .float-wa {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 58px;
+            height: 58px;
+            background: var(--whatsapp);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.08);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 24px 20px;
+            font-size: 0.88rem;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .booking-wrapper { padding: 20px; }
+            .hero { padding: 55px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="brand">
+                <h1>Ripplees Family Lake Resort</h1>
+                <span data-i18n="brandSub">जांभूळवाडी लेक रोड, पुणे</span>
+            </div>
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLanguage('mr')">मराठी</button>
+                <button class="lang-btn" onclick="setLanguage('hi')">हिंदी</button>
+                <button class="lang-btn" onclick="setLanguage('en')">English</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="rating-badge">
+                <span>⭐ 4.2</span>
+                <span data-i18n="reviews">(820+ गुगल रिव्ह्यूज)</span>
+            </div>
+            <h2 data-i18n="heroTitle">तलावाच्या किनारी शांत वातावरण आणि लाईव्ह म्युझिकचा आनंद घ्या</h2>
+            <p data-i18n="heroDesc">फॅमिली डिनर, आउटडोअर सीटिंग, चविष्ट जेवण आणि बर्थडे/सेलिब्रेशनसाठी कात्रज-जांभूळवाडी परिसरातील सर्वोत्तम ठिकाण.</p>
+            <div class="hero-actions">
+                <a href="#booking" class="btn btn-accent" data-i18n="btnBook">टेबल बुक करा</a>
+                <a href="#menu" class="btn btn-outline" data-i18n="btnMenu">खास मेन्यू पहा</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlights Section -->
+    <section>
+        <div class="section-title">
+            <h3 data-i18n="featTitle">आमची वैशिष्ट्ये</h3>
+            <p data-i18n="featSub">प्रत्येक भेटीला खास बनवणारा अनुभव</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌊</div>
+                <h4 data-i18n="f1Title">लेक-व्ह्यू आणि आउटडोअर सीटिंग</h4>
+                <p data-i18n="f1Desc">निसर्गरम्य तलावाच्या किनारी हवेशीर आणि शांत बसण्याची व्यवस्था.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎵</div>
+                <h4 data-i18n="f2Title">लाईव्ह म्युझिक</h4>
+                <p data-i18n="f2Desc">संध्याकाळी कुटुंब आणि मित्रांसोबत जेवताना मधुर संगीताचा आस्वाद.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍽️</div>
+                <h4 data-i18n="f3Title">चविष्ट व्हेज आणि नॉन-व्हेज</h4>
+                <p data-i18n="f3Desc">मुर्ग मुसल्लम, बिर्याणी, चायनीज आणि अस्सल फॅमिली डिनर मेन्यू.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎉</div>
+                <h4 data-i18n="f4Title">ग्रुप आणि फॅमिली पार्टी</h4>
+                <p data-i18n="f4Desc">वाढदिवस, ॲनिव्हर्सरी आणि गेट-टुगेदरसाठी प्रशस्त जागा उपलब्ध.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section id="menu" style="background-color: #f1f5f4; max-width: 100%; padding: 55px 20px;">
+        <div style="max-width: 1150px; margin: 0 auto;">
+            <div class="section-title">
+                <h3 data-i18n="menuTitle">लोकप्रिय डिशेस (Menu Highlights)</h3>
+                <p data-i18n="menuSub">आमच्या ग्राहकांच्या आवडीचे काही खास पदार्थ</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Murg Musallam">
+                    <div class="menu-body">
+                        <div>
+                            <div class="menu-header">
+                                <h4 data-i18n="m1Title">मुर्ग मुसल्लम</h4>
+                                <span class="price-tag">Chef Special</span>
+                            </div>
+                            <p data-i18n="m1Desc">अस्सल मसाल्यांमध्ये बनवलेली रिच आणि चविष्ट डिश, फॅमिली डिनरसाठी सर्वोत्तम.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80" alt="Special Biryani">
+                    <div class="menu-body">
+                        <div>
+                            <div class="menu-header">
+                                <h4 data-i18n="m2Title">स्पेशल दम बिर्याणी</h4>
+                                <span class="price-tag">Popular</span>
+                            </div>
+                            <p data-i18n="m2Desc">बासमती तांदूळ आणि खास खड्या मसाल्यांच्या सुगंधाने भरलेली गरमागरम बिर्याणी.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80" alt="Chinese Starters">
+                    <div class="menu-body">
+                        <div>
+                            <div class="menu-header">
+                                <h4 data-i18n="m3Title">चायनीज स्टार्टर्स व नूडल्स</h4>
+                                <span class="price-tag">Hot & Crispy</span>
+                            </div>
+                            <p data-i18n="m3Desc">तंदूर आणि चायनीज स्टार्टर्सचा अप्रतिम कॉम्बो, लाईव्ह म्युझिकसोबत परफेक्ट.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Table Booking Section -->
+    <section id="booking">
+        <div class="section-title">
+            <h3 data-i18n="bookTitle">थेट WhatsApp वर टेबल बुक करा</h3>
+            <p data-i18n="bookSub">कमिशनशिवाय थेट हॉटेलशी संपर्क साधा आणि तुमची जागा निश्चित करा</p>
+        </div>
+        <div class="booking-wrapper">
+            <form id="bookingForm" onsubmit="sendWhatsAppBooking(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label data-i18n="lblName">तुमचे नाव</label>
+                        <input type="text" id="custName" required placeholder="उदा. राहुल पाटील">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lblGuests">किती व्यक्ती?</label>
+                        <select id="custGuests">
+                            <option value="2">2 Guests</option>
+                            <option value="4" selected>4 Guests</option>
+                            <option value="6">6 Guests</option>
+                            <option value="8">8 Guests</option>
+                            <option value="10+">10+ Group / Party</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lblDate">तारीख</label>
+                        <input type="date" id="custDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lblTime">वेळ</label>
+                        <input type="time" id="custTime" value="20:00" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.125.553 4.12 1.524 5.854l-1.524 5.566 5.696-1.494c1.669.91 3.578 1.428 5.604 1.428 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+                    </svg>
+                    <span data-i18n="btnSendWA">WhatsApp वर बुकिंग रिक्वेस्ट पाठवा</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section>
+        <div class="section-title">
+            <h3 data-i18n="locTitle">संपर्क आणि पत्ता</h3>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-item">
+                    <span>📍</span>
+                    <div>
+                        <strong data-i18n="lblAddr">पत्ता</strong>
+                        <span>Sr No. 92, Opp. Swami Naraya
